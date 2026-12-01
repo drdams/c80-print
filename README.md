@@ -38,7 +38,7 @@ The simulator has no Bluetooth, so printing can only be tested on a real iPhone.
 
 ## How it works
 
-Each page is rendered at 203 dpi to the 1664-dot print head width, thresholded to 1 bit and sent as ESC/POS `GS v 0` bands inside the printer's `10 FF` job commands.
+Each page is rendered at 203 dpi to the 1664-dot print head width (shrunk if needed so it fits on an A4 sheet, since the printer starts about 16 mm below the top edge), thresholded to 1 bit and sent as ESC/POS `GS v 0` bands inside the printer's `10 FF` job commands.
 
 Over Bluetooth LE, data is written to `FF02` (service `FF00`) without response. The printer grants one credit per 244-byte packet on `FF03` and answers status queries on `FF01`. Sending only when a credit is available keeps the printer buffer from overflowing.
 

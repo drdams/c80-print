@@ -39,16 +39,15 @@ enum Rasterizer {
         let rw = quarter ? box.height : box.width
         let rh = quarter ? box.width : box.height
         let turn = options.rotateLandscape && rw > rh
-        let fw = turn ? rh : rw
-        let fh = turn ? rw : rh
-        let scale = CGFloat(C80Job.headDots) / fw
+        let fit = Fit(width: turn ? rh : rw, height: turn ? rw : rh)
 
-        return try render(width: C80Job.headDots, height: Int((fh * scale).rounded(.up)), options: options) { ctx in
-            ctx.scaleBy(x: scale, y: scale)
+        return try render(width: C80Job.headDots, height: fit.rows, options: options) { ctx in
+            fit.apply(to: ctx)
             if turn {
-                // Clockwise quarter turn: (x, y) -> (y, rw - x)
-                ctx.translateBy(x: 0, y: rw)
-                ctx.rotate(by: -.pi / 2)
+                // Counterclockwise quarter turn, (x, y) -> (rh - y, x): the right side of the page prints first,
+                // which is where Vinted and Leboncoin put the shipping label.
+                ctx.translateBy(x: rh, y: 0)
+                ctx.rotate(by: .pi / 2)
             }
             pdfPage.draw(with: .mediaBox, to: ctx)
         }
@@ -66,17 +65,34 @@ enum Rasterizer {
 
         let iw = CGFloat(cg.width), ih = CGFloat(cg.height)
         let turn = options.rotateLandscape && iw > ih
-        let fw = turn ? ih : iw
-        let fh = turn ? iw : ih
-        let scale = CGFloat(C80Job.headDots) / fw
+        let fit = Fit(width: turn ? ih : iw, height: turn ? iw : ih)
 
-        return try render(width: C80Job.headDots, height: Int((fh * scale).rounded(.up)), options: options) { ctx in
-            ctx.scaleBy(x: scale, y: scale)
+        return try render(width: C80Job.headDots, height: fit.rows, options: options) { ctx in
+            fit.apply(to: ctx)
             if turn {
-                ctx.translateBy(x: 0, y: iw)
-                ctx.rotate(by: -.pi / 2)
+                ctx.translateBy(x: ih, y: 0)
+                ctx.rotate(by: .pi / 2)
             }
             ctx.draw(cg, in: CGRect(x: 0, y: 0, width: iw, height: ih))
+        }
+    }
+
+    /// Scales content to the head width, shrinking it (centered) when it would not fit on an A4 sheet.
+    private struct Fit {
+        let scale: CGFloat
+        let xOffset: CGFloat
+        let rows: Int
+
+        init(width: CGFloat, height: CGFloat) {
+            let head = CGFloat(C80Job.headDots)
+            scale = min(head / width, CGFloat(C80Job.maxPageRows) / height)
+            xOffset = ((head - width * scale) / 2).rounded()
+            rows = Int((height * scale).rounded(.up))
+        }
+
+        func apply(to ctx: CGContext) {
+            ctx.translateBy(x: xOffset, y: 0)
+            ctx.scaleBy(x: scale, y: scale)
         }
     }
 

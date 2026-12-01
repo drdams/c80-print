@@ -23,6 +23,8 @@ enum Darkness: Int, CaseIterable, Identifiable {
 enum C80Job {
     /// Print head width in dots at 203 dpi; the printer centers narrower rows.
     static let headDots = 1664
+    /// A4 length minus the ~16 mm the printer feeds before the first printed row, at 8 dots/mm.
+    static let maxPageRows = (297 - 16) * 8
     static let bandRows = 256
     /// Feed after the page so the content clears the tear bar (4 mm + 16 mm head-to-bar).
     static let feedDots = 8 * 4 + 128
