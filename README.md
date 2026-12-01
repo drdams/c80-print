@@ -44,15 +44,6 @@ Over Bluetooth LE, data is written to `FF02` (service `FF00`) without response. 
 
 The protocol comes from the reverse-engineering notes of [BrentIO/a80-airprint-bridge](https://github.com/BrentIO/a80-airprint-bridge). The A80 is made by the same manufacturer as the C80 and uses the same Bluetooth bridge chip.
 
-## Project layout
-
-```
-App/             main app: home screen, file picker, test page
-ShareExtension/  share sheet entry point
-Shared/          printer protocol, Bluetooth client, PDF rendering, print screen
-project.yml      XcodeGen spec (the .xcodeproj is generated from it)
-```
-
 ## Status
 
 Tested on one C80 with Vinted shipping labels. Other printers from the same family (A80, D80...) probably work with a different Bluetooth name prefix in `Shared/C80Printer.swift`, but this is untested.
