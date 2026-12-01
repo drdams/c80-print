@@ -1,8 +1,10 @@
 # C80 Print
 
-iPhone app to print shipping labels and other PDFs on a ByteCintia C80 A4 thermal printer over Bluetooth, straight from the iOS share sheet. No vendor app, no account.
+iPhone and Mac app to print shipping labels and other PDFs on a ByteCintia C80 A4 thermal printer over Bluetooth, straight from the iOS share sheet. No vendor app, no account.
 
 On Vinted or Leboncoin: open the shipping label PDF, tap Share, pick **C80 Print**, tap **Imprimer**.
+
+On the Mac (same app through Mac Catalyst): drop a PDF or an image on the window, click **Imprimer**.
 
 ## Features
 
@@ -15,7 +17,7 @@ On Vinted or Leboncoin: open the shipping label PDF, tap Share, pick **C80 Print
 
 ## Requirements
 
-- iPhone on iOS 17 or later, with Developer Mode enabled (Settings > Privacy & Security > Developer Mode)
+- iPhone on iOS 17 or later, with Developer Mode enabled (Settings > Privacy & Security > Developer Mode), or a Mac
 - Xcode and [XcodeGen](https://github.com/yonaskolb/XcodeGen)
 - An Apple developer account (with a free account the app expires after 7 days)
 
@@ -26,7 +28,7 @@ xcodegen generate
 open C80Print.xcodeproj
 ```
 
-Set your own team in `project.yml` (`DEVELOPMENT_TEAM`) if you are not building with mine, select your iPhone and run.
+Set your own team in `project.yml` (`DEVELOPMENT_TEAM`) if you are not building with mine, select your iPhone or **My Mac (Mac Catalyst)** and run.
 
 On first use:
 
@@ -34,7 +36,7 @@ On first use:
 2. Open C80 Print, print the test page and allow Bluetooth access. The border should print whole.
 3. If C80 Print is missing from the share sheet, scroll the app row to **More** and enable it.
 
-The simulator has no Bluetooth, so printing can only be tested on a real iPhone.
+The simulator has no Bluetooth, so printing can only be tested on a real iPhone or on the Mac.
 
 ## How it works
 

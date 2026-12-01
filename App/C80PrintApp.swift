@@ -21,6 +21,13 @@ struct ContentView: View {
     var body: some View {
         NavigationStack {
             List {
+                #if targetEnvironment(macCatalyst)
+                Section {
+                    Label("Glisse un PDF ou une image dans cette fenêtre", systemImage: "arrow.down.doc")
+                } header: {
+                    Text("Imprimer une étiquette")
+                }
+                #else
                 Section {
                     Label("Sur Vinted ou Leboncoin, ouvre le bordereau PDF", systemImage: "1.circle")
                     Label("Touche Partager puis C80 Print", systemImage: "2.circle")
@@ -30,6 +37,7 @@ struct ContentView: View {
                 } footer: {
                     Text("Si C80 Print n'apparaît pas, fais défiler les apps du menu Partager jusqu'à « Plus » et active-la.")
                 }
+                #endif
 
                 Section {
                     Button {
@@ -57,6 +65,11 @@ struct ContentView: View {
             }
         }
         .onOpenURL { open($0) }
+        .dropDestination(for: URL.self) { urls, _ in
+            guard let url = urls.first else { return false }
+            open(url)
+            return true
+        }
         .sheet(item: $opened) { file in
             PrintView(fileURL: file.url) { opened = nil }
         }
