@@ -6,6 +6,12 @@ On Vinted or Leboncoin: open the shipping label PDF, tap Share, pick **C80 Print
 
 On the Mac (same app through Mac Catalyst): drop a PDF or an image on the window, click **Imprimer**.
 
+## Install
+
+Get it on TestFlight, for iPhone and Mac: https://testflight.apple.com/join/yds1gm3W
+
+Install the TestFlight app from Apple, then open the link.
+
 ## Features
 
 - Share extension for PDFs and images, with an exact 1-bit preview of what will print
