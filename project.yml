@@ -12,6 +12,8 @@ settings:
     MARKETING_VERSION: "1.0"
     CURRENT_PROJECT_VERSION: "1"
     DEVELOPMENT_LANGUAGE: fr
+    # One App Store Connect record for iPhone and Mac.
+    DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER: NO
 targets:
   C80Print:
     type: application

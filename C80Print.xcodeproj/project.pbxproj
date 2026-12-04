@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		03183D0287B90146F157152C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = BDCC98914E1D2FD2A69BD8B7 /* PrivacyInfo.xcprivacy */; };
 		0D3F4521DC54C5E4976E0275 /* ShareViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC4D3EB077D079830621A0A5 /* ShareViewController.swift */; };
 		1FD77D58957FAC218A85888D /* C80Job.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4930895D1A7BD53034FAB5E7 /* C80Job.swift */; };
 		26C7887EED8E9FE3CFF5E590 /* C80Printer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2A9EE6B9DA3F834FF4307724 /* C80Printer.swift */; };
@@ -17,6 +18,7 @@
 		88AB5DA79E7E14170B3BC048 /* C80Job.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4930895D1A7BD53034FAB5E7 /* C80Job.swift */; };
 		8AD22EC3FFEDB6B5603320A0 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 91D996759B6D903E94D19DCC /* Assets.xcassets */; };
 		A5F020CE6B6A094428778FA7 /* C80PrintApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B010FB55065B3CD05A2D4B7 /* C80PrintApp.swift */; };
+		BB52B49E773B53F01C128A45 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 357542F8FE0DE6AAABC2DA09 /* PrivacyInfo.xcprivacy */; };
 		C73F64538F08640645CDC015 /* PrintView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9ED3FDD4F0DC3F0F19AD267 /* PrintView.swift */; };
 		EEF198EE29BFE6ABFE38558D /* Rasterizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6327A528E4203050C3E5BF38 /* Rasterizer.swift */; };
 		F9305D6AD043304C83276A9C /* PrintView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9ED3FDD4F0DC3F0F19AD267 /* PrintView.swift */; };
@@ -48,6 +50,7 @@
 
 /* Begin PBXFileReference section */
 		2A9EE6B9DA3F834FF4307724 /* C80Printer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = C80Printer.swift; sourceTree = "<group>"; };
+		357542F8FE0DE6AAABC2DA09 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		4930895D1A7BD53034FAB5E7 /* C80Job.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = C80Job.swift; sourceTree = "<group>"; };
 		5B010FB55065B3CD05A2D4B7 /* C80PrintApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = C80PrintApp.swift; sourceTree = "<group>"; };
 		6327A528E4203050C3E5BF38 /* Rasterizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Rasterizer.swift; sourceTree = "<group>"; };
@@ -55,6 +58,7 @@
 		91D996759B6D903E94D19DCC /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		984D5858EC605507520C300E /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		BC4D3EB077D079830621A0A5 /* ShareViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareViewController.swift; sourceTree = "<group>"; };
+		BDCC98914E1D2FD2A69BD8B7 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		C3E74F576A13DC164380F294 /* C80PrintShare.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = C80PrintShare.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		E91D88F78E3294BBF2D76D1A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		E9ED3FDD4F0DC3F0F19AD267 /* PrintView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrintView.swift; sourceTree = "<group>"; };
@@ -96,6 +100,7 @@
 			isa = PBXGroup;
 			children = (
 				E91D88F78E3294BBF2D76D1A /* Info.plist */,
+				357542F8FE0DE6AAABC2DA09 /* PrivacyInfo.xcprivacy */,
 				BC4D3EB077D079830621A0A5 /* ShareViewController.swift */,
 			);
 			path = ShareExtension;
@@ -107,6 +112,7 @@
 				91D996759B6D903E94D19DCC /* Assets.xcassets */,
 				5B010FB55065B3CD05A2D4B7 /* C80PrintApp.swift */,
 				984D5858EC605507520C300E /* Info.plist */,
+				BDCC98914E1D2FD2A69BD8B7 /* PrivacyInfo.xcprivacy */,
 				7D56CAA4B82B25CA835A2C2C /* TestPage.swift */,
 			);
 			path = App;
@@ -120,6 +126,7 @@
 			buildConfigurationList = BC0CB9FDA5D5F233E42106B1 /* Build configuration list for PBXNativeTarget "C80PrintShare" */;
 			buildPhases = (
 				92DD63A6DACC2F07836AEDC5 /* Sources */,
+				F0B0F07E06F661759BD7DDB1 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -197,6 +204,15 @@
 			buildActionMask = 2147483647;
 			files = (
 				8AD22EC3FFEDB6B5603320A0 /* Assets.xcassets in Resources */,
+				03183D0287B90146F157152C /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F0B0F07E06F661759BD7DDB1 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BB52B49E773B53F01C128A45 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -276,6 +292,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = dwarf;
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				DEVELOPMENT_LANGUAGE = fr;
 				DEVELOPMENT_TEAM = V3N3ZQ3643;
 				ENABLE_STRICT_OBJC_MSGSEND = YES;
@@ -344,6 +361,7 @@
 				COPY_PHASE_STRIP = NO;
 				CURRENT_PROJECT_VERSION = 1;
 				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DERIVE_MACCATALYST_PRODUCT_BUNDLE_IDENTIFIER = NO;
 				DEVELOPMENT_LANGUAGE = fr;
 				DEVELOPMENT_TEAM = V3N3ZQ3643;
 				ENABLE_NS_ASSERTIONS = NO;
