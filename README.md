@@ -15,7 +15,7 @@ Install the TestFlight app from Apple, then open the link.
 ## Features
 
 - Share extension for PDFs and images, with an exact 1-bit preview of what will print
-- Finds the printer automatically (Bluetooth name `C80_XXXX_LE`)
+- Finds the printer automatically (Bluetooth name `C80_XXXX_LE`; A80 and D80 untested, see Status)
 - Darkness setting (light, medium, dark)
 - Auto-rotates landscape pages, optional trimming of the blank space at the bottom of the page
 - Reports an open cover or missing paper, and shows the battery level after printing
@@ -54,6 +54,8 @@ The protocol comes from the reverse-engineering notes of [BrentIO/a80-airprint-b
 
 ## Status
 
-Tested on one C80 with Vinted shipping labels. Other printers from the same family (A80, D80...) probably work with a different Bluetooth name prefix in `Shared/C80Printer.swift`, but this is untested.
+Tested on one C80 with Vinted shipping labels.
+
+The app also looks for the A80 (`A80_...`, same maker and protocol as the C80) and the D80 sold as ByteCintia, GENAI or Luck Jingle (`DP_D80_...`, made by Xiamen Lujiang, which ends a job with `10 FF F1 45`). Both are untested. The models and their differences are in `PrinterModel` (`Shared/C80Job.swift`). The D80's head width, top offset and Bluetooth LE layout are not confirmed, so it uses the C80 values.
 
 Not affiliated with ByteCintia, SharpFox or the printer manufacturer.
