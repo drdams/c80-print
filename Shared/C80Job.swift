@@ -34,8 +34,9 @@ struct PrinterModel: Equatable {
     static let a80 = PrinterModel(id: "A80", namePrefixes: ["A80_"], endJob: [0x10, 0xFF, 0xFE, 0x45])
     /// D80 sold as ByteCintia, GENAI or Luck Jingle (Xiamen Lujiang, FCC 2A74A-D80). Classic Bluetooth name
     /// `DP_D80_XXXX` (turmadorock/genai-d80-linux), prefixes from Dejniel/TiMini-Print; the prefixes leave out
-    /// the 300 dpi DP_D80H. Untested over BLE: the BLE name is assumed to start the same way (other Lujiang
-    /// printers add `_LE`). Lujiang printers end a job with `10 FF F1 45` (TiMini-Print, fichero-printer).
+    /// the 300 dpi DP_D80H. Over BLE it advertises `DP_D80_XXXX_LE` and exposes the same FF00 service as the
+    /// C80 (FF02 write, FF01 and FF03 notify), checked on a unit reporting model `DYD80`, firmware V1.5.2.
+    /// Lujiang printers end a job with `10 FF F1 45` (TiMini-Print, fichero-printer).
     static let d80 = PrinterModel(id: "D80", namePrefixes: ["DP_D80_", "DP-D80_", "D80_", "D80-"],
                                   endJob: [0x10, 0xFF, 0xF1, 0x45])
 
