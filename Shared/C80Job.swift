@@ -54,7 +54,8 @@ struct PrinterModel: Equatable {
 /// Byte stream for one page, following the A80 protocol notes (same maker and BLE bridge as the C80).
 enum C80Job {
     /// Print head width in dots at 203 dpi; the printer centers narrower rows.
-    /// D80: unconfirmed (1728 in genai-d80-linux, 1648 in TiMini-Print), so the C80 value is kept.
+    /// D80: the head has 1728 dots (216 mm) but the paper is 210 mm (~1680 dots): a full-width test page lost
+    /// roughly 20-25 dots on each side, so the C80 value (1664, centered) fits inside the paper.
     static let headDots = 1664
     /// A4 length minus the ~16 mm the printer feeds before the first printed row, at 8 dots/mm.
     /// D80: offset unknown, C80 value kept.
